@@ -7,11 +7,11 @@
 <meta name="description" content="คลังเกมและสื่อการเรียนรู้ BY ครูเคน WJD">
 <meta name="theme-color" content="#1e3a8a">
 
-<!-- ภาพปกเวลาแชร์ลิงก์ใน Facebook / Messenger / LINE -->
+<!-- ภาพปกเวลาแชร์ลิงก์ (แนะนำเปลี่ยนเป็นลิงก์เต็มของ cover.jpg บน GitHub Pages) -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="คลังเกมและสื่อการเรียนรู้ BY ครูเคน WJD">
 <meta property="og:description" content="แตะเพื่อเข้าสู่ระบบคลังเกมและสื่อการเรียนรู้">
-<meta property="og:image" content="https://lh3.googleusercontent.com/d/1BGrPdF31b6AkSSQrvq5RjADs5i1PH249">
+<meta property="og:image" content="https://lh3.googleusercontent.com/d/1BGrPdF31b6AkSSQrvq5RjADs5i1PH249=w1200">
 <meta name="twitter:card" content="summary_large_image">
 
 <!-- Bootstrap 5 + Bootstrap Icons + ฟอนต์ Prompt -->
@@ -22,58 +22,69 @@
 
 <style>
   :root{ --brand:#2563eb; --brand2:#7c3aed; }
+
+  /* ===== ขนาดตามจอ: ทุกอย่างใน Bootstrap ใช้ rem จึงขยาย/ย่อตามนี้ทั้งหน้า ===== */
+  html{ font-size:15px; }                                   /* มือถือ */
+  @media (min-width:768px){  html{ font-size:16px; } }      /* ไอแพดแนวตั้ง */
+  @media (min-width:992px){  html{ font-size:16.5px; } }    /* ไอแพดแนวนอน / โน้ตบุ๊กจอเล็ก */
+  @media (min-width:1200px){ html{ font-size:18px; } }      /* คอม */
+  @media (min-width:1600px){ html{ font-size:20px; } }      /* คอมจอใหญ่ */
+
   body{
-    font-family:'Prompt',system-ui,sans-serif;
-    min-height:100vh;
+    font-family:'Prompt',system-ui,sans-serif; min-height:100vh;
     background:linear-gradient(135deg,#0f172a,#1e3a8a 60%,#7c3aed);
   }
-  /* ---------- การ์ดหลัก: ความกว้างตามขนาดจอ ---------- */
-  .main-card{ max-width:560px; border:0; border-radius:1.4rem; overflow:hidden;
+
+  /* ===== ความกว้างการ์ดตามจอ ===== */
+  .main-card{ width:100%; max-width:520px; border:0; border-radius:1.2rem; overflow:hidden;
               box-shadow:0 20px 50px rgba(0,0,0,.35); }
-  @media (min-width:768px){  .main-card{ max-width:680px; } }   /* ไอแพดแนวตั้ง */
-  @media (min-width:992px){  .main-card{ max-width:1040px; } }  /* ไอแพดแนวนอน / คอม */
+  @media (min-width:576px){  .main-card{ max-width:540px; } }   /* มือถือจอใหญ่ */
+  @media (min-width:768px){  .main-card{ max-width:640px; } }   /* ไอแพดแนวตั้ง */
+  @media (min-width:992px){  .main-card{ max-width:940px; } }   /* ไอแพดแนวนอน (2 คอลัมน์) */
+  @media (min-width:1200px){ .main-card{ max-width:1140px; } }  /* คอม */
+  @media (min-width:1600px){ .main-card{ max-width:1320px; } }  /* คอมจอใหญ่ */
 
-  /* ภาพปก: มือถือ/ไอแพดอยู่บน 16:9 — คอมอยู่ซ้ายเต็มความสูง */
+  /* ภาพปก: มือถือ/ไอแพดแนวตั้งอยู่บน 16:9 — จอใหญ่อยู่ซ้ายเต็มความสูง */
   .cover{ width:100%; aspect-ratio:16/9; object-fit:cover; background:#e2e8f0; display:block; }
-  @media (min-width:992px){ .cover{ height:100%; aspect-ratio:auto; min-height:460px; } }
-
+  @media (min-width:992px){ .cover{ height:100%; aspect-ratio:auto; min-height:26rem; } }
   #coverFallback:not(.d-none){ display:flex; flex-direction:column; align-items:center; justify-content:center;
-    gap:.25rem; background:linear-gradient(135deg,var(--brand),var(--brand2)); }
-  .title{ font-weight:700; line-height:1.35; font-size:clamp(1.25rem,2.6vw,1.75rem); }
+    gap:.25rem; color:#fff; text-align:center; background:linear-gradient(135deg,var(--brand),var(--brand2)); }
+
+  .title{ font-weight:700; line-height:1.35; font-size:1.55rem; }
+  @media (min-width:1200px){ .title{ font-size:1.8rem; } }
   .title small{ display:block; font-size:.62em; font-weight:600; color:var(--brand2); }
   .app-icon{
-    width:56px;height:56px;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;
+    width:3.4rem;height:3.4rem;border-radius:1rem;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;
     font-size:1.8rem;color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand2));
   }
-  .btn-brand{ color:#fff; border:0; font-weight:600;
-    background:linear-gradient(90deg,var(--brand),var(--brand2)); }
+  .btn{ padding:.75rem 1rem; border-radius:.85rem; font-size:1rem; }
+  .btn-brand{ color:#fff; border:0; font-weight:600; background:linear-gradient(90deg,var(--brand),var(--brand2)); }
   .btn-brand:hover{ color:#fff; filter:brightness(1.08); }
-  .btn{ padding:.75rem 1rem; border-radius:.85rem; }
   .dots{ background:#1e293b;color:#fff;border-radius:6px;padding:0 6px; }
   .step-icon{ font-size:1.25rem; width:1.6rem; flex-shrink:0; }
   .tip-box{ font-size:.95rem; line-height:1.7; border-radius:1rem; }
 
-  /* ลูกศรชี้ปุ่ม ⋯ (มือถือ/แท็บเล็ตในแอป Facebook) */
+  /* ลูกศรชี้ปุ่ม ⋯ ในแอป Facebook */
   .fb-arrow{ position:fixed; top:6px; right:14px; z-index:1050; color:#fff; text-align:right;
     font-weight:600; text-shadow:0 2px 6px rgba(0,0,0,.6); animation:bob 1.2s ease-in-out infinite; }
   .fb-arrow i{ font-size:2.2rem; display:block; line-height:1; }
   @keyframes bob{ 50%{ transform:translateY(6px); } }
+
+  #debug{ font-size:.75rem; word-break:break-all; }
 </style>
 </head>
 <body class="d-flex align-items-center py-3 py-md-5">
 
-<!-- ลูกศรชี้มุมขวาบน (แสดงเฉพาะในแอป Facebook / Instagram) -->
 <div id="arrow" class="fb-arrow d-none"><i class="bi bi-arrow-up-right"></i>แตะ <i class="bi bi-three-dots d-inline fs-6"></i> ตรงนี้</div>
 
-<div class="container px-3">
+<div class="container-fluid px-3">
   <div class="card main-card mx-auto">
     <div class="row g-0">
 
       <!-- ภาพปก -->
       <div class="col-12 col-lg-6">
         <img class="cover" id="cover" alt="ปกระบบคลังเกมและสื่อการเรียนรู้">
-        <!-- แสดงแทนถ้าโหลดรูปไม่ได้ทุกแหล่ง -->
-        <div id="coverFallback" class="cover d-none text-white text-center d-flex-col">
+        <div id="coverFallback" class="cover d-none">
           <i class="bi bi-controller" style="font-size:4rem"></i>
           <div class="fw-bold fs-4">คลังเกมและสื่อการเรียนรู้</div>
           <div>BY ครูเคน WJD</div>
@@ -100,7 +111,7 @@
             </a>
           </section>
 
-          <!-- 2) อยู่ในแอป Facebook / Instagram -->
+          <!-- 2) แอป Facebook / Instagram -->
           <section id="inapp" class="d-none mt-3">
             <div class="alert alert-warning tip-box mb-0">
               <h2 class="h6 fw-bold"><i class="bi bi-exclamation-triangle-fill me-1"></i>
@@ -119,6 +130,10 @@
             <button class="btn btn-outline-primary w-100 mt-3 copyBtn">
               <i class="bi bi-clipboard me-1"></i> หรือคัดลอกลิงก์ไปวางในเบราว์เซอร์
             </button>
+            <!-- เผื่อจริง ๆ เปิดจาก Messenger แต่ตรวจไม่เจอ -->
+            <a class="btn btn-brand w-100 mt-2" id="msgGo" href="#">
+              <i class="bi bi-messenger me-1"></i> เปิดจาก Messenger? แตะเพื่อเข้าระบบ
+            </a>
           </section>
 
           <!-- 3) พาไปไม่ได้ -->
@@ -144,7 +159,7 @@
             </div>
           </section>
 
-          <!-- คำแนะนำเสมอ: เข้าแล้วใช้ไม่ได้ -->
+          <!-- คำแนะนำ: เข้าแล้วใช้ไม่ได้ -->
           <div class="alert alert-primary tip-box mt-3 mb-0">
             <h2 class="h6 fw-bold"><i class="bi bi-lightbulb-fill me-1"></i> เข้าแล้วใช้งานไม่ได้ / ขึ้นหน้าผิดพลาด?</h2>
             <div class="small mb-1">มักเกิดจากล็อกอิน <i class="bi bi-google"></i> Google หลายบัญชีพร้อมกัน</div>
@@ -157,6 +172,9 @@
             <div class="d-flex gap-2 mt-1"><i class="bi bi-person-check step-icon"></i><div>วางลิงก์ แล้วล็อกอินด้วยบัญชี <b>@wjd.ac.th</b></div></div>
             <button class="btn btn-outline-primary w-100 mt-3 copyBtn"><i class="bi bi-clipboard me-1"></i> คัดลอกลิงก์ระบบ</button>
           </div>
+
+          <!-- โหมดตรวจสอบ: เปิดด้วย ?debug=1 -->
+          <div id="debug" class="d-none alert alert-secondary mt-3 mb-0"></div>
 
           <footer class="text-center text-secondary small mt-auto pt-4">
             <i class="bi bi-mortarboard-fill"></i> © ครูเคน WJD
@@ -172,31 +190,18 @@
 (function () {
   // ===== ตั้งค่า =====
   var TARGET = "https://script.google.com/a/macros/wjd.ac.th/s/AKfycbzn7lNbqy0pe3LOH61XPXAWzTzRQhpblwp3kpaZdfT2sAf1OBvqfieYf5Iw34UKyq3mxA/exec";
-  var COUNTDOWN = 3;        // วินาทีก่อนพาไป
-  var FAIL_AFTER = 4000;    // ms ถ้ายังอยู่หน้านี้ถือว่าพาไปไม่ได้
-
-  var ua = navigator.userAgent || "";
-  var isAndroid = /Android/i.test(ua);
-  // iPad รุ่นใหม่แจ้งตัวเป็น Mac จึงเช็กจอสัมผัสเพิ่ม
-  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
-
-  var isMessenger = /Messenger|MessengerForiOS|Orca-Android|FB_IAB\/Orca/i.test(ua);
-  var isFacebook  = !isMessenger && /FBAN|FBAV|FB_IAB|FB4A|FBIOS/i.test(ua);
-  var isInstagram = /Instagram/i.test(ua);
-  var isLine      = /\bLine\//i.test(ua);
-  var isOtherWebView = /; wv\)|TikTok|musical_ly|Bytedance/i.test(ua) ||
-                       (isIOS && !/Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS/i.test(ua));
+  var COUNTDOWN = 3;
+  var FAIL_AFTER = 4000;
 
   var $ = function (id) { return document.getElementById(id); };
   function show(id) { $(id).classList.remove("d-none"); }
   function hide(id) { $(id).classList.add("d-none"); }
 
-  // ===== รูปปก: ลองทีละแหล่งจนกว่าจะขึ้น =====
+  // ===== รูปปก: ลองทีละแหล่ง =====
   var DRIVE_ID = "1BGrPdF31b6AkSSQrvq5RjADs5i1PH249";
   var COVER_SOURCES = [
-    "cover.jpg",                                                        // 1) รูปใน repo เดียวกัน (แน่นอนที่สุด)
-    "cover.png",
-    "https://lh3.googleusercontent.com/d/" + DRIVE_ID + "=w1200",      // 2) Google Drive
+    "cover.jpg", "cover.png",
+    "https://lh3.googleusercontent.com/d/" + DRIVE_ID + "=w1200",
     "https://drive.google.com/thumbnail?id=" + DRIVE_ID + "&sz=w1200",
     "https://drive.usercontent.google.com/download?id=" + DRIVE_ID + "&export=view"
   ];
@@ -207,18 +212,46 @@
     img.src = COVER_SOURCES[i];
   })(0);
 
+  // ===== ตรวจสอบแอป =====
+  var ua = navigator.userAgent || "";
+  var ref = document.referrer || "";
+  var qs = location.search || "";
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+
+  var isFBApp = /FBAN|FBAV|FB_IAB|FB4A|FBIOS|FBSN/i.test(ua);
+  // Messenger: ดูจาก UA, หน้าที่ส่งมา (referrer) หรือพารามิเตอร์ในลิงก์ ?src=msg
+  var isMessenger =
+        /Messenger|Orca/i.test(ua) ||
+        /messenger\.com/i.test(ref) ||
+        /[?&](src|from)=(msg|messenger|m)\b/i.test(qs);
+  var forceGo = /[?&]go=1\b/.test(qs);                     // ?go=1 บังคับพาไปเสมอ
+  var isFacebook  = isFBApp && !isMessenger && !forceGo;
+  var isInstagram = /Instagram/i.test(ua) && !forceGo;
+  var isLine      = /\bLine\//i.test(ua);
+  var isOtherWebView = !isFBApp && (/; wv\)|TikTok|musical_ly|Bytedance/i.test(ua) ||
+                       (isIOS && !/Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS/i.test(ua)));
+
   function targetUrl() {
-    if (isLine) return TARGET + "?openExternalBrowser=1";
-    if (isAndroid && (isMessenger || isOtherWebView)) {
+    if (isLine) return TARGET + "?openExternalBrowser=1";      // LINE เปิดเบราว์เซอร์ภายนอกให้
+    if (isAndroid && isOtherWebView) {                          // แอปอื่นบน Android: ส่งไป Chrome
       return "intent://" + TARGET.replace(/^https:\/\//, "") +
              "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" +
              encodeURIComponent(TARGET) + ";end";
     }
-    return TARGET;
+    return TARGET;                                              // Messenger / เบราว์เซอร์ปกติ: เปิดตรง
   }
   function go() { window.location.href = targetUrl(); }
 
-  // ---- คัดลอกลิงก์ ----
+  // ===== โหมดตรวจสอบ =====
+  if (/[?&]debug=1\b/.test(qs)) {
+    $("debug").innerHTML = "<b>UA:</b> " + ua.replace(/</g,"&lt;") +
+      "<br><b>Referrer:</b> " + (ref || "(ไม่มี)") +
+      "<br><b>ตรวจได้ว่า:</b> " + (isMessenger ? "Messenger" : isFacebook ? "Facebook" : isLine ? "LINE" : "อื่น ๆ / เบราว์เซอร์");
+    show("debug");
+  }
+
+  // ===== คัดลอกลิงก์ =====
   function copyText(text, btn) {
     var oldHTML = btn.innerHTML, oldClass = btn.className;
     var done = function () {
@@ -245,6 +278,7 @@
 
   $("goNow").href = targetUrl();
   $("tryAgain").href = targetUrl();
+  $("msgGo").href = TARGET;
 
   // ===== เลือกการทำงาน =====
   if (isFacebook || isInstagram) {
